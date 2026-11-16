@@ -24,12 +24,10 @@ int main(int argc, char* argv[])
 {
 	if (argc < 2) {
 		cerr << "Error: Missing Number of Players in the Jenkins Input" << endl;
-		return -1;
 	}
 	int num_players = atoi(argv[1]);
 	if (num_players <= 0) {
 		cerr << "Error: Unacceptable Number of Players in the Jenkins Input" << endl;
-		return -1;
 	}
 
 	cout << "Player count: " << num_players << endl;
