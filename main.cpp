@@ -29,6 +29,7 @@ int main(int argc, char* argv[])
 	int num_players = atoi(argv[1]);
 	if (num_players <= 0) {
 		cerr << "Error: Unacceptable Number of Players in the Jenkins Input" << endl;
+		return -1;
 	}
 
 	
