@@ -73,32 +73,22 @@ void Bowling_Frame::update_scores()
 	}
 	else if (next_frame_) 	next_frame_->update_scores();
 
-	if (frame_num_ == 10) {
-		frame_score_ = score1_ + score2_ + score3_;
+	if (next_frame_ == NULL){
+		frame_score_ == score1 + score2;
 	}
 	else if (strike_) {
-		if (next_frame_) {
-			if (next_frame_->strike() && next_frame_->frame_num() < 10){
-				int second_bonus = (next_frame_->next_frame()) ? next_frame_->next_frame()->score1() : 0;
-            	frame_score_ = 10 + next_frame_->score1() + second_bonus;
-			}
-			else {
-				frame_score_ = 10 + next_frame_->score1() + next_frame_->score2();
-			}
+		if (next_frame_->strike() && next_frame_->next_frame() != NULL) {
+			frame_score_ = 10 + next_frame_->score1() + next_frame_->next_frame_->score1()
+				}
+		else {
+            frame_score_ = 10 + next_frame_->score1() + next_frame_->score2();
+        }
+	}
+		else if (spare_) {
+        frame_score_ = 10 + next_frame_->score1();
+    	}
+		else {
+			frame_score_ = score1_ + score2_;
 		}
-	}
-	else if (spare_)
-	{
-    	int bonus = (next_frame_) ? next_frame_->score1() : 0;
-    	frame_score_ = 10 + bonus;
-	}
-	else
-	{
-    	frame_score_ = score1_ + score2_;
-	}
-
-
-	frame_score_ = score1_ + score2_;
-}
 
 
