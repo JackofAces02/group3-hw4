@@ -82,45 +82,6 @@ int main(int argc, char* argv[])
             f1->update_scores();
         }
 	
-	
-		//print values
-		cout << "Frame " << f1->frame_num() << ": " << endl
-			 << " Score 1: " << f1->score1() << endl
-			 << " Score 2: " << f1->score2() << endl;
-	
-		cout << "Frame " << f2->frame_num() << ": " << endl
-		     << " Score 1: " << f2->score1() << endl
-			 << " Score 2: " << f2->score2() << endl;
-	
-		cout << "Frame " << f3->frame_num() << ": " << endl
-		     << " Score 1: " << f3->score1() << endl
-			 << " Score 2: " << f3->score2() << endl;
-		cout << "Frame " << f4->frame_num() << ": " << endl
-			 << " Score 1: " << f4->score1() << endl
-			 << " Score 2: " << f4->score2() << endl;
-	
-		cout << "Frame " << f5->frame_num() << ": " << endl
-		     << " Score 1: " << f5->score1() << endl
-			 << " Score 2: " << f5->score2() << endl;
-	
-		cout << "Frame " << f6->frame_num() << ": " << endl
-		     << " Score 1: " << f6->score1() << endl
-			 << " Score 2: " << f6->score2() << endl;
-		cout << "Frame " << f7->frame_num() << ": " << endl
-			 << " Score 1: " << f7->score1() << endl
-			 << " Score 2: " << f7->score2() << endl;
-	
-		cout << "Frame " << f8->frame_num() << ": " << endl
-		     << " Score 1: " << f8->score1() << endl
-			 << " Score 2: " << f8->score2() << endl;
-	
-		cout << "Frame " << f9->frame_num() << ": " << endl
-		     << " Score 1: " << f9->score1() << endl
-			 << " Score 2: " << f9->score2() << endl;
-		cout << "Frame " << f10->frame_num() << ": " << endl
-		     << " Score 1: " << f10->score1() << endl
-			 << " Score 2: " << f10->score2() << endl;
-		
 
 		//iterate through linked list and print values
 		Bowling_Frame * traverse = f1;
