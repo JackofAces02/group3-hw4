@@ -94,7 +94,9 @@ int main(int argc, char* argv[])
 	
 			traverse = traverse->next_frame();
 		}
+		cout << endl;
 		cout << "Total Score for Player " << i+1 << " is " << current_game_total(f1) << endl;
+		cout << endl;
 	}
 
 }
