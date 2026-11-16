@@ -38,14 +38,43 @@ int main(int argc, char* argv[])
 		Bowling_Frame * f1 = new Bowling_Frame(1);
 		Bowling_Frame * f2 = new Bowling_Frame(2);
 		Bowling_Frame * f3 = new Bowling_Frame(3);
+		Bowling_Frame * f4 = new Bowling_Frame(4);
+		Bowling_Frame * f5 = new Bowling_Frame(5);
+		Bowling_Frame * f6 = new Bowling_Frame(6);
+		Bowling_Frame * f7 = new Bowling_Frame(7);
+		Bowling_Frame * f8 = new Bowling_Frame(8);
+		Bowling_Frame * f9 = new Bowling_Frame(9);
+		Bowling_Frame * f10 = new Bowling_Frame(10);
+		
 	
 		//link frames together
 		f1->next_frame(f2);
 	
 		f2->next_frame(f3);
 		f2->prev_frame(f1);
-	
+
+		f3->next_frame(f4);
 		f3->prev_frame(f2);	
+
+		f4->next_frame(f5);
+		f4->prev_frame(f3);	
+
+		f5->next_frame(f6);
+		f5->prev_frame(f4);	
+
+		f6->next_frame(f7);
+		f6->prev_frame(f5);	
+
+		f7->next_frame(f8);
+		f7->prev_frame(f6);	
+
+		f8->next_frame(f9);
+		f8->prev_frame(f7);	
+
+		f9->next_frame(f10);
+		f9->prev_frame(f8);	
+
+		f10->prev_frame(f9);	
 	
 		//set frame scores	
 		f1->update_scores();
@@ -60,6 +89,12 @@ int main(int argc, char* argv[])
 		f1->update_scores();
 		f1->update_scores();
 		cout << "Frame 1,2,and 3 Total: " << current_game_total(f1) << endl;
+
+		for (int i = 0; i < 14; i++)
+        {
+            f1->update_scores();
+        }
+	
 	
 		//print values
 		cout << "Frame " << f1->frame_num() << ": " << endl
@@ -73,7 +108,33 @@ int main(int argc, char* argv[])
 		cout << "Frame " << f3->frame_num() << ": " << endl
 		     << " Score 1: " << f3->score1() << endl
 			 << " Score 2: " << f3->score2() << endl;
+		cout << "Frame " << f4->frame_num() << ": " << endl
+			 << " Score 1: " << f4->score1() << endl
+			 << " Score 2: " << f4->score2() << endl;
 	
+		cout << "Frame " << f5->frame_num() << ": " << endl
+		     << " Score 1: " << f5->score1() << endl
+			 << " Score 2: " << f5->score2() << endl;
+	
+		cout << "Frame " << f6->frame_num() << ": " << endl
+		     << " Score 1: " << f6->score1() << endl
+			 << " Score 2: " << f6->score2() << endl;
+		cout << "Frame " << f7->frame_num() << ": " << endl
+			 << " Score 1: " << f7->score1() << endl
+			 << " Score 2: " << f7->score2() << endl;
+	
+		cout << "Frame " << f8->frame_num() << ": " << endl
+		     << " Score 1: " << f8->score1() << endl
+			 << " Score 2: " << f8->score2() << endl;
+	
+		cout << "Frame " << f9->frame_num() << ": " << endl
+		     << " Score 1: " << f9->score1() << endl
+			 << " Score 2: " << f9->score2() << endl;
+		cout << "Frame " << f10->frame_num() << ": " << endl
+		     << " Score 1: " << f10->score1() << endl
+			 << " Score 2: " << f10->score2() << endl;
+		
+
 		//iterate through linked list and print values
 		Bowling_Frame * traverse = f1;
 		
@@ -85,7 +146,7 @@ int main(int argc, char* argv[])
 	
 			traverse = traverse->next_frame();
 		}
-		cout << "Total Score for Player " << i+1 << " is " << "<TotalPoints>" << endl;
+		cout << "Total Score for Player " << i+1 << " is " << current_game_total(f1) << endl;
 	}
 
 }
