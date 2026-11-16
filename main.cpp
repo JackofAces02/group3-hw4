@@ -85,7 +85,7 @@ int main(int argc, char* argv[])
 	
 			traverse = traverse->next_frame();
 		}
-		cout << "Total Score for Player " << i << " is " << "<TotalPoints>" << endl;
+		cout << "Total Score for Player " << i+1 << " is " << "<TotalPoints>" << endl;
 	}
 
 }
