@@ -54,41 +54,43 @@ int Bowling_Frame::frame_score()
 
 void Bowling_Frame::update_scores()
 {
-	std::uniform_int_distribution<std::mt19937::result_type> dist10(0, 10);
+    std::uniform_int_distribution<std::mt19937::result_type> dist10(0, 10);
 
-	if (!roll_one_)
-	{
-		score1_ = dist10(rng);
-		roll_one_ = true;
+    if (!roll_one_)
+    {
+        score1_ = dist10(rng);
+        roll_one_ = true;
 
-		if(score1_ == 10) strike_ = true; 
-	}
-	else if ( !strike_ && !roll_two_ ) 	
-	{
-		std::uniform_int_distribution<std::mt19937::result_type> distX(0,10 - score1_);
-		score2_ = distX(rng); 
-		roll_two_ = true;
+        if (score1_ == 10) strike_ = true;
+    }
+    else if ((!strike_ || next_frame_ == NULL) && !roll_two_)
+    {
+        int remaining_pins = (score1_ == 10) ? 10 : (10 - score1_);
+        std::uniform_int_distribution<std::mt19937::result_type> distX(0, remaining_pins);
+        score2_ = distX(rng);
+        roll_two_ = true;
 
-		if ((score1_ + score2_) == 10) spare_ = true;
-	}
-	else if (next_frame_) 	next_frame_->update_scores();
+        if (!strike_ && (score1_ + score2_) == 10) spare_ = true;
+    }
+    else if (next_frame_) {
+        next_frame_->update_scores();
+    }
 
-	if (next_frame_ == NULL){
-		frame_score_ == score1 + score2;
-	}
-	else if (strike_) {
-		if (next_frame_->strike() && next_frame_->next_frame() != NULL) {
-			frame_score_ = 10 + next_frame_->score1() + next_frame_->next_frame_->score1()
-				}
-		else {
+    if (next_frame_ == NULL) {
+        frame_score_ = score1_ + score2_;
+    }
+    else if (strike_) {
+        if (next_frame_->strike() && next_frame_->next_frame() != NULL) {
+            frame_score_ = 10 + next_frame_->score1() + next_frame_->next_frame()->score1();
+        }
+        else {
             frame_score_ = 10 + next_frame_->score1() + next_frame_->score2();
         }
-	}
-		else if (spare_) {
+    }
+    else if (spare_) {
         frame_score_ = 10 + next_frame_->score1();
-    	}
-		else {
-			frame_score_ = score1_ + score2_;
-		}
-
-
+    }
+    else {
+        frame_score_ = score1_ + score2_;
+    }
+}
