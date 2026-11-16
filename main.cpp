@@ -77,20 +77,7 @@ int main(int argc, char* argv[])
 		f10->prev_frame(f9);	
 	
 		//set frame scores	
-		f1->update_scores();
-		f1->update_scores();
-		cout << "Frame 1 Total: " << current_game_total(f1) << endl;
-	
-		f1->update_scores();
-		f1->update_scores();
-		cout << "Frame 1 and 2 Total: " << current_game_total(f1) << endl;
-	
-	
-		f1->update_scores();
-		f1->update_scores();
-		cout << "Frame 1,2,and 3 Total: " << current_game_total(f1) << endl;
-
-		for (int i = 0; i < 14; i++)
+		for (int i = 0; i < 20; i++)
         {
             f1->update_scores();
         }
