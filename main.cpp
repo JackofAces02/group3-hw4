@@ -20,8 +20,18 @@ int current_game_total(Bowling_Frame * first_frame)
 	return game_total;	
 }
 
-int main()
+int main(int argc, char* argv[])
 {
+	if (argc < 2) {
+		cerr << "Error: Missing Number of Players in the Jenkins Input" << endl;
+		return -1;
+	}
+	int num_players = atoi(argv[1]);
+	if (num_players <= 0) {
+		cerr << "Error: Unacceptable Number of Players in the Jenkins Input" << endl;
+	}
+
+	
 	//make frames
 	Bowling_Frame * f1 = new Bowling_Frame(1);
 	Bowling_Frame * f2 = new Bowling_Frame(2);
