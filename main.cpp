@@ -23,11 +23,11 @@ int current_game_total(Bowling_Frame * first_frame)
 int main(int argc, char* argv[])
 {
 	if (argc < 2) {
-		cerr << "Error: Missing Number of Players in the Jenkins Input" << endl;
+		cout << "Error: Missing Number of Players in the Jenkins Input" << endl;
 	}
 	int num_players = atoi(argv[1]);
 	if (num_players <= 0) {
-		cerr << "Error: Unacceptable Number of Players in the Jenkins Input" << endl;
+		cout << "Error: Unacceptable Number of Players in the Jenkins Input" << endl;
 	}
 
 	cout << "Player count: " << num_players << endl;
