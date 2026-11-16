@@ -33,7 +33,7 @@ int main(int argc, char* argv[])
 	}
 
 	cout << "Player count: " << num_players << endl;
-	for (i=0; i<num_players; i++) {
+	for (int i=0; i<num_players; i++) {
 		//make frames
 		Bowling_Frame * f1 = new Bowling_Frame(1);
 		Bowling_Frame * f2 = new Bowling_Frame(2);
